@@ -85,20 +85,32 @@ Config file is generated at `BepInEx\config\com.noms.mfdvideoplayer.cfg` after f
 
 ## Changelog
 
-### v2.0.0
-- YouTube and Twitch URL streaming support via yt-dlp
-- Twitch live stream support with ffmpeg segment capture and double-buffering
-- Source selection UI (local files / stream URL)
-- URL input dialog with Ctrl+V paste support
-- Per-screen selection when multiple MFD screens are available
-- Live stream HUD with segment counter
-- Auto-detection of yt-dlp and ffmpeg from plugins folder, BepInEx root, game root, or PATH
+### v2.0.1
+Check release page for better idea 
+### Radial Weapon-Wheel Video Selector
+### Mouse Scroll Wheel Video Switching
+### Live Video Effects
+### Live Sound & DSP Effects
+### UI & Feedback
+### Bug Fixes & Stability
 
-### v1.0.0
-- Local video file playback on MFD tactical screens
-- Multi-file switching with Page Up/Down
-- Volume control and loop toggle
-- On-screen playback HUD
+- **Fixed `F11` stop/restart lockup**:
+  - `TogglePlayback` (`F11`) is now checked first in `Update()` so leftover menu/resolving flags can't block it.
+  - All state resets and cleanup run inside `StopVideo()`'s `finally` block so exceptions during teardown don't leave `isPlaying` stuck `true`.
+  - Detaches `targetTexture`, disables the `VideoPlayer` `GameObject` immediately before `Destroy()`, and uses `Prepare()` + `prepareCompleted` + `errorReceived` with clear logging.
+- **Fixed aircraft change & respawn behavior**:
+  - Hooks `SceneManager.sceneUnloaded` and tracks the active `Cockpit` instance, automatically stopping and resetting playback when the cockpit, `RenderTexture`, or screen renderer is destroyed.
+  - Removed `DontDestroyOnLoad` from the player `GameObject` so old players don't survive scene/aircraft transitions.
+  - Saves and restores original `MaterialPropertyBlock` overrides and shared material `_ST` / color properties on stop instead of wiping them.
+- **Fixed threading & subprocess issues**:
+  - Added `playbackSessionId` cancellation so stale `yt-dlp` / `ffmpeg` background threads don't hijack a new session after stop or respawn.
+  - Added `ffmpegLock`, proper `Process` disposal, and concurrent `stdout`/`stderr` reader threads to avoid subprocess deadlocks on timeout.
+  - Live-stream segment capture failures now request a clean main-thread stop instead of logging without stopping.
+- **Additional fixes**:
+  - Strips `?query` and `#fragment` before checking direct video URL extensions (`.mp4`, `.webm`, `.avi`, `.mov`).
+  - Added `Material.HasProperty()` checks before `GetTexture()` / `GetColor()` calls, cached `GUIStyle`s instead of allocating per frame, and guarded `PgUp`/`PgDn` against empty video lists.
+  - Fixed the `net472` project file by explicitly referencing `UnityEngine.dll` alongside the Unity module DLLs (resolves `CS0012` `MonoBehaviour` build errors).
+  - Logs `Cockpit` and `TacScreen` field names if reflection setup fails after a game update.
 
 ## Notes
 
