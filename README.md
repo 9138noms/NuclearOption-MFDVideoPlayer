@@ -25,14 +25,17 @@ Play custom videos and stream YouTube/Twitch on your cockpit MFD screens. Drop v
 
 ## Controls
 
-| Key | Function |
-|-----|----------|
-| `F11` | Toggle video playback on/off |
-| `Page Up` | Next video (local files only) |
-| `Page Down` | Previous video (local files only) |
-| `+` | Volume up |
-| `-` | Volume down |
-
+| Action | Default Binding | Rebindable (F1) |
+| :--- | :--- | :---: |
+| Start menu / Stop playback | `F11` | Yes |
+| Radial video wheel | `F9` *(hold)* | Yes |
+| Next / Previous video | `PageUp` / `PageDown` | Yes |
+| Scroll-wheel video switch | `LeftAlt` + Mouse Scroll | Modifier & toggleable |
+| Volume Up / Down | `=` / `-` *(also Numpad `+`/`-`)* | Yes |
+| Mute toggle | `M` | Yes |
+| Play / Pause | *Unbound* | Yes |
+| Cycle aspect ratio | *Unbound* | Yes |
+| Rescan video folder | *Unbound* | Yes |
 ## Features
 
 ### Local File Playback
